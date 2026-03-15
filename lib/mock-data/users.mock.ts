@@ -1,0 +1,225 @@
+import type { UserTypes } from "@/types/features/user.type";
+
+// Pemetaan relasi:
+//   memberId → id dari mockMembers  (null = belum terdaftar sebagai anggota)
+//   dpcId    → id dari mockDPC yang dikelola  (null = super admin / bukan pengurus DPC)
+//
+// Nama ketua DPC yang ADA di mockMembers:
+//   Ahmad Fauzi      → mbr_1a2b3c4d5e   Budi Santoso    → mbr_3k4l5m6n7o
+//   Dewi Lestari     → mbr_4p5q6r7s8t   Rizki Pratama   → mbr_5u6v7w8x9y
+//   Nur Hidayah      → mbr_6a7b8c9d0e   Hendra Kurniawan→ mbr_7f8g9h0i1j
+//   Doni Prasetyo    → mbr_1b2c3d4e5f   Wisnu Wardana   → mbr_3t4u5v6w7x
+//   Yola Pertiwi     → mbr_4y5z6a7b8c   Agus Setiawan   → mbr_9p0q1r2s3t
+//   Ratna Sari       → mbr_0u1v2w3x4y
+//
+// Belum ada di mockMembers → memberId: null:
+//   Eko Wahyudi, Fajar Nugroho, Annisa Permata, Bambang Susilo,
+//   Siti Rahayu, Wahyu Santoso, Hadi Purnomo, Sari Dewi
+
+export const mockUsers: UserTypes.Service.UserData[] = [
+  // ── Jawa Barat ───────────────────────────────────────────────────────────────
+  {
+    id: "usr_1a2b3c4d5e",
+    memberId: "mbr_1a2b3c4d5e",
+    dpcId: "dpc_jabar_001",
+    name: "Ahmad Fauzi",
+    email: "ahmad.fauzi@example.com",
+    createdAt: new Date("2024-01-10"),
+    updatedAt: new Date("2025-02-01"),
+    lastLoginAt: new Date("2025-03-01"),
+  },
+  {
+    id: "usr_2f3g4h5i6j",
+    memberId: "mbr_3k4l5m6n7o",
+    dpcId: "dpc_jabar_002",
+    name: "Budi Santoso",
+    email: "budi.santoso@example.com",
+    createdAt: new Date("2024-01-11"),
+    updatedAt: new Date("2025-01-15"),
+    lastLoginAt: new Date("2025-02-20"),
+  },
+  {
+    id: "usr_3k4l5m6n7o",
+    memberId: "mbr_4p5q6r7s8t",
+    dpcId: "dpc_jabar_003",
+    name: "Dewi Lestari",
+    email: "dewi.lestari@example.com",
+    createdAt: new Date("2024-01-12"),
+    updatedAt: new Date("2025-01-20"),
+    lastLoginAt: new Date("2025-02-15"),
+  },
+  {
+    id: "usr_4p5q6r7s8t",
+    memberId: "mbr_5u6v7w8x9y",
+    dpcId: "dpc_jabar_004",
+    name: "Rizki Pratama",
+    email: "rizki.pratama@example.com",
+    createdAt: new Date("2024-01-13"),
+    updatedAt: new Date("2025-01-25"),
+    lastLoginAt: new Date("2025-03-05"),
+  },
+  {
+    id: "usr_5u6v7w8x9y",
+    memberId: null,
+    dpcId: "dpc_jabar_005",
+    name: "Eko Wahyudi",
+    email: "eko.wahyudi@example.com",
+    createdAt: new Date("2024-01-14"),
+    updatedAt: new Date("2025-02-10"),
+    lastLoginAt: new Date("2025-02-18"),
+  },
+  {
+    id: "usr_6z7a8b9c0d",
+    memberId: "mbr_6a7b8c9d0e",
+    dpcId: "dpc_jabar_006",
+    name: "Nur Hidayah",
+    email: "nur.hidayah@example.com",
+    createdAt: new Date("2024-01-15"),
+    updatedAt: new Date("2025-01-30"),
+    lastLoginAt: new Date("2025-02-28"),
+  },
+  {
+    id: "usr_7e8f9g0h1i",
+    memberId: "mbr_7f8g9h0i1j",
+    dpcId: "dpc_jabar_007",
+    name: "Hendra Kurniawan",
+    email: "hendra.kurniawan@example.com",
+    createdAt: new Date("2024-02-01"),
+    updatedAt: new Date("2025-01-10"),
+    lastLoginAt: new Date("2025-02-10"),
+  },
+  // ── DKI Jakarta ──────────────────────────────────────────────────────────────
+  {
+    id: "usr_8j9k0l1m2n",
+    memberId: "mbr_1b2c3d4e5f",
+    dpcId: "dpc_dki_001",
+    name: "Doni Prasetyo",
+    email: "doni.prasetyo@example.com",
+    createdAt: new Date("2024-01-10"),
+    updatedAt: new Date("2025-02-15"),
+    lastLoginAt: new Date("2025-03-10"),
+  },
+  {
+    id: "usr_9o0p1q2r3s",
+    memberId: null,
+    dpcId: "dpc_dki_002",
+    name: "Fajar Nugroho",
+    email: "fajar.nugroho@example.com",
+    createdAt: new Date("2024-01-10"),
+    updatedAt: new Date("2025-01-20"),
+    lastLoginAt: new Date("2025-03-02"),
+  },
+  {
+    id: "usr_0t1u2v3w4x",
+    memberId: null,
+    dpcId: "dpc_dki_003",
+    name: "Annisa Permata",
+    email: "annisa.permata@example.com",
+    createdAt: new Date("2024-01-11"),
+    updatedAt: new Date("2025-01-25"),
+    lastLoginAt: new Date("2025-02-22"),
+  },
+  {
+    id: "usr_1b2c3d4e5f",
+    memberId: "mbr_3t4u5v6w7x",
+    dpcId: "dpc_dki_004",
+    name: "Wisnu Wardana",
+    email: "wisnu.wardana@example.com",
+    createdAt: new Date("2024-01-10"),
+    updatedAt: new Date("2025-02-05"),
+    lastLoginAt: new Date("2025-03-08"),
+  },
+  {
+    id: "usr_2g3h4i5j6k",
+    memberId: "mbr_4y5z6a7b8c",
+    dpcId: "dpc_dki_005",
+    name: "Yola Pertiwi",
+    email: "yola.pertiwi@example.com",
+    createdAt: new Date("2024-01-12"),
+    updatedAt: new Date("2025-01-18"),
+    lastLoginAt: new Date("2025-03-01"),
+  },
+  // ── Jawa Timur ───────────────────────────────────────────────────────────────
+  {
+    id: "usr_3l4m5n6o7p",
+    memberId: "mbr_9p0q1r2s3t",
+    dpcId: "dpc_jatim_001",
+    name: "Agus Setiawan",
+    email: "agus.setiawan@example.com",
+    createdAt: new Date("2024-01-10"),
+    updatedAt: new Date("2025-02-20"),
+    lastLoginAt: new Date("2025-03-12"),
+  },
+  {
+    id: "usr_4q5r6s7t8u",
+    memberId: "mbr_0u1v2w3x4y",
+    dpcId: "dpc_jatim_002",
+    name: "Ratna Sari",
+    email: "ratna.sari@example.com",
+    createdAt: new Date("2024-01-11"),
+    updatedAt: new Date("2025-01-22"),
+    lastLoginAt: new Date("2025-02-25"),
+  },
+  {
+    id: "usr_5v6w7x8y9z",
+    memberId: null,
+    dpcId: "dpc_jatim_003",
+    name: "Eko Wahyudi",
+    email: "eko.wahyudi2@example.com",
+    createdAt: new Date("2024-02-15"),
+    updatedAt: new Date("2025-01-08"),
+    lastLoginAt: new Date("2025-02-05"),
+  },
+  // ── Jawa Tengah ──────────────────────────────────────────────────────────────
+  {
+    id: "usr_6a7b8c9d0e",
+    memberId: null,
+    dpcId: "dpc_jateng_001",
+    name: "Bambang Susilo",
+    email: "bambang.susilo@example.com",
+    createdAt: new Date("2024-01-10"),
+    updatedAt: new Date("2025-02-12"),
+    lastLoginAt: new Date("2025-03-03"),
+  },
+  {
+    id: "usr_7f8g9h0i1j",
+    memberId: null,
+    dpcId: "dpc_jateng_002",
+    name: "Siti Rahayu",
+    email: "siti.rahayu@example.com",
+    createdAt: new Date("2024-01-13"),
+    updatedAt: new Date("2025-01-16"),
+    lastLoginAt: new Date("2025-02-20"),
+  },
+  // ── DI Yogyakarta ─────────────────────────────────────────────────────────────
+  {
+    id: "usr_8k9l0m1n2o",
+    memberId: null,
+    dpcId: "dpc_diy_001",
+    name: "Wahyu Santoso",
+    email: "wahyu.santoso@example.com",
+    createdAt: new Date("2024-01-10"),
+    updatedAt: new Date("2025-02-08"),
+    lastLoginAt: new Date("2025-02-28"),
+  },
+  {
+    id: "usr_9p0q1r2s3t",
+    memberId: null,
+    dpcId: "dpc_diy_002",
+    name: "Hadi Purnomo",
+    email: "hadi.purnomo@example.com",
+    createdAt: new Date("2024-01-14"),
+    updatedAt: new Date("2025-01-28"),
+    lastLoginAt: new Date("2025-03-05"),
+  },
+  {
+    id: "usr_0u1v2w3x4y",
+    memberId: null,
+    dpcId: "dpc_diy_003",
+    name: "Sari Dewi",
+    email: "sari.dewi@example.com",
+    createdAt: new Date("2024-03-10"),
+    updatedAt: new Date("2025-01-05"),
+    lastLoginAt: new Date("2025-02-15"),
+  },
+];
